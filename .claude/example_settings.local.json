@@ -1,0 +1,41 @@
+{
+
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/worklog-touch.sh" 
+            // if you run into error with loading with realtive path change this to absolute path
+          }
+        ]
+      }
+    ],
+    "PostToolBatch": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/worklog-mid-remind.sh"
+            // if you run into error with loading with realtive path change this to absolute path
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/worklog-eod-remind.sh"
+            // if you run into error with loading with realtive path change this to absolute path
+          }
+        ]
+      }
+    ]
+  }
+}
