@@ -1,5 +1,4 @@
 {
-
   "hooks": {
     "SessionStart": [
       {
@@ -7,8 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/worklog-touch.sh" 
-            // if you run into error with loading with realtive path change this to absolute path
+            "command": ".claude/hooks/worklog-touch.sh"
           }
         ]
       }
@@ -20,7 +18,6 @@
           {
             "type": "command",
             "command": ".claude/hooks/worklog-mid-remind.sh"
-            // if you run into error with loading with realtive path change this to absolute path
           }
         ]
       }
@@ -32,7 +29,6 @@
           {
             "type": "command",
             "command": ".claude/hooks/worklog-eod-remind.sh"
-            // if you run into error with loading with realtive path change this to absolute path
           }
         ]
       }

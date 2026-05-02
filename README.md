@@ -1,11 +1,9 @@
 # Worklog Hook Setup
 
-Automated session journaling via two Claude Code hooks, one that creates today's
-heading at session start and injects a mandatory reminder to write a start entry,
-and one that injects an end-of-session reminder to write an `eod:` entry.
-
-A third optional hook (`PostToolBatch`) handles the mid-session reminder so the
-three-entry cadence (start → mid → eod) is fully enforced by hooks, not just rules.
+Automated session journaling via three Claude Code hooks. One creates today's
+heading at session start and prompts Claude to write a start entry, one fires
+once mid-session to prompt a progress entry, and one fires at session end to
+prompt an `eod:` entry — enforcing the full start → mid → eod cadence.
 
 ---
 ## How it works
@@ -83,7 +81,7 @@ chmod +x .claude/hooks/worklog-eod-remind.sh
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/worklog-touch.sh" // if you run into error with loading with realtive path change this to absolute path
+            "command": ".claude/hooks/worklog-touch.sh"
           }
         ]
       }
@@ -94,7 +92,7 @@ chmod +x .claude/hooks/worklog-eod-remind.sh
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/worklog-mid-remind.sh" // if you run into error with loading with realtive path change this to absolute path
+            "command": ".claude/hooks/worklog-mid-remind.sh"
           }
         ]
       }
@@ -105,7 +103,7 @@ chmod +x .claude/hooks/worklog-eod-remind.sh
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/worklog-eod-remind.sh" // if you run into error with loading with realtive path change this to absolute path
+            "command": ".claude/hooks/worklog-eod-remind.sh"
           }
         ]
       }
@@ -113,6 +111,8 @@ chmod +x .claude/hooks/worklog-eod-remind.sh
   }
 }
 ```
+
+> If you run into errors with the relative path, replace `.claude/hooks/...` with the absolute path to each script.
 
 If you don't want the mid-session reminder, simply omit the `PostToolBatch` block.
 
